@@ -9,6 +9,7 @@ import { AuthProvider, RequireAuth, RequireProfile } from './context/AuthContext
 import LoginPage from './pages/LoginPage';
 import PayInvoicePage from './pages/PayInvoicePage';
 import RegistrationPage from './pages/RegistrationPage';
+import VerifyCheckPage from './pages/VerifyCheckPage';
 import CabinetLayout from './pages/cabinet/CabinetLayout';
 import CertificatesPage from './pages/cabinet/CertificatesPage';
 import ExamsPage from './pages/cabinet/ExamsPage';
@@ -28,6 +29,8 @@ function App() {
           <Routes>
             <Route path="/" element={<RegistrationPage />} />
             <Route path="/kirish" element={<LoginPage />} />
+            {/* Ma'lumotnoma QR kodi shu yerga olib keladi — ochiq sahifa */}
+            <Route path="/verify-check" element={<VerifyCheckPage />} />
             <Route element={<RequireAuth />}>
               <Route path="/tolov/:invoice" element={<PayInvoicePage />} />
               <Route path="/kabinet" element={<CabinetLayout />}>

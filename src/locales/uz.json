@@ -356,6 +356,8 @@
     "payment_pending": "Kutilmoqda",
     "payment_cancelled": "Bekor qilingan",
     "no_payments": "Toʻlovlar hali yoʻq",
+    "receipt": "Maʼlumotnoma",
+    "receipt_error": "Maʼlumotnomani ochib boʻlmadi. Qayta urinib koʻring.",
     "profile_confirmed": "Profil tasdiqlangan",
     "login_method": "Kirish usuli",
     "password_set": "Parol oʻrnatilgan",
@@ -407,5 +409,26 @@
     "Syrdarya": "Sirdaryo",
     "Tashkent": "Toshkent shahri",
     "Tashkent viloyati": "Toshkent viloyati"
+  },
+  "verify": {
+    "title": "Maʼlumotnomani tekshirish",
+    "subtitle": "QR kodni skaner qiling yoki maʼlumotnomadagi 6 belgili kodni kiriting.",
+    "code_label": "Maʼlumotnoma kodi",
+    "check": "Tekshirish",
+    "valid": "Haqiqiy",
+    "valid_sub": "Toʻlov tasdiqlangan",
+    "invalid": "Haqiqiy emas",
+    "invalid_sub": "Bu toʻlov bekor qilingan, maʼlumotnoma kuchini yoʻqotgan.",
+    "not_found": "Bunday kod topilmadi. Kodni tekshirib, qayta kiriting.",
+    "too_many": "Juda koʻp urinish. Birozdan keyin qayta urinib koʻring.",
+    "full_name": "F.I.Sh.",
+    "invoice": "Invoice",
+    "exam": "Imtihon",
+    "exam_date": "Imtihon kuni",
+    "region": "Viloyat",
+    "amount": "Summa",
+    "paid_at": "Toʻlangan sana",
+    "recipient": "Qabul qiluvchi",
+    "number": "Maʼlumotnoma"
   }
 }

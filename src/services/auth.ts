@@ -49,6 +49,8 @@ export interface CabinetPayment {
   amount: string;
   status: 'paid' | 'pending' | 'cancelled';
   pay_method: 'atmos' | 'billing' | 'free';
+  /** To'langan TKT — "Ma'lumotnoma" (PDF) tugmasi */
+  has_receipt?: boolean;
 }
 
 export interface Certificate {
@@ -134,6 +136,8 @@ export const authApi = {
   linkProfile: (pnfl: string, passport: string) => post('/account/me/link-profile/', { pnfl, passport }),
   registrations: () => get<Registration[]>('/account/me/registrations/'),
   payments: () => get<CabinetPayment[]>('/account/me/payments/'),
+  receiptPdf: async (invoice: number) =>
+    (await api.get<Blob>(`/account/me/payments/${invoice}/receipt/`, { responseType: 'blob' })).data,
   results: () => get<Results>('/account/me/results/'),
   certificates: () => get<Certificate[]>('/account/me/certificates/'),
   logins: () => get<LoginEvent[]>('/account/me/logins/'),

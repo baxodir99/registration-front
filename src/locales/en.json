@@ -356,6 +356,8 @@
     "payment_pending": "Pending",
     "payment_cancelled": "Cancelled",
     "no_payments": "No payments yet",
+    "receipt": "Receipt",
+    "receipt_error": "Could not open the receipt. Please try again.",
     "profile_confirmed": "Profile confirmed",
     "login_method": "Sign-in method",
     "password_set": "Password is set",
@@ -407,5 +409,26 @@
     "Syrdarya": "Syrdarya",
     "Tashkent": "Tashkent city",
     "Tashkent viloyati": "Tashkent region"
+  },
+  "verify": {
+    "title": "Verify a receipt",
+    "subtitle": "Scan the QR code or enter the 6-character code from the receipt.",
+    "code_label": "Receipt code",
+    "check": "Verify",
+    "valid": "Valid",
+    "valid_sub": "Payment confirmed",
+    "invalid": "Not valid",
+    "invalid_sub": "This payment was cancelled, so the receipt is no longer valid.",
+    "not_found": "Code not found. Check the code and try again.",
+    "too_many": "Too many attempts. Please try again in a moment.",
+    "full_name": "Full name",
+    "invoice": "Invoice",
+    "exam": "Exam",
+    "exam_date": "Exam date",
+    "region": "Region",
+    "amount": "Amount",
+    "paid_at": "Paid on",
+    "recipient": "Recipient",
+    "number": "Receipt"
   }
 }

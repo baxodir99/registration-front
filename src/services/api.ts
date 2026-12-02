@@ -18,6 +18,7 @@ import {
   BindCardConfirmResponse,
   ChargeCardRequest,
   ChargeCardResponse,
+  ReceiptCheck,
 } from '../types';
 
 // Create axios instance. Refresh token httpOnly cookie da, shuning uchun withCredentials
@@ -188,6 +189,12 @@ export const apiService = {
       API_ENDPOINTS.PAY_CREATE,
       data
     );
+    return response.data;
+  },
+
+  // Ma'lumotnomani kod bo'yicha tekshirish (ochiq, login kerak emas)
+  verifyReceipt: async (code: string): Promise<ReceiptCheck> => {
+    const response = await api.get<ReceiptCheck>('/main/receipt/verify/', { params: { code } });
     return response.data;
   },
 };

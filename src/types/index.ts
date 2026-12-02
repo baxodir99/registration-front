@@ -191,3 +191,18 @@ export enum FormStep {
 
 // Language Types
 export type Language = 'uz' | 'ru' | 'en' | 'kaa';
+
+/** Ochiq ma'lumotnoma tekshiruvi: GET /main/receipt/verify/?code= */
+export interface ReceiptCheck {
+  valid: boolean;
+  number: number;
+  code: string;
+  full_name: string;
+  invoice: number;
+  exam: string;
+  exam_date: string | null;
+  region: string;
+  amount: string;
+  paid_at: string;
+  recipient: string;
+}

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { Box, Link, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'react-toastify';
 import { authApi, CabinetPayment } from '../../services/auth';
 import { formatDate } from '../../utils/validation';
 import { formatMoney } from '../../utils/price';
@@ -18,9 +19,29 @@ const PaymentsPage: React.FC = () => {
   const [rows, setRows] = useState<CabinetPayment[] | null>(null);
   const [failed, setFailed] = useState(false);
 
+  const [opening, setOpening] = useState<number | null>(null);
+
   useEffect(() => {
     authApi.payments().then(setRows).catch(() => setFailed(true));
   }, []);
+
+  // PDF token bilan olinadi (oddiy havola token yubora olmaydi). Oyna bosish paytida
+  // ochiladi — fetch dan keyin ochilsa brauzer popup sifatida bloklaydi.
+  const openReceipt = async (invoice: number) => {
+    const tab = window.open('', '_blank');
+    setOpening(invoice);
+    try {
+      const url = URL.createObjectURL(await authApi.receiptPdf(invoice));
+      if (tab) tab.location.href = url;
+      else window.location.href = url;
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (err: any) {
+      tab?.close();
+      toast.error(t(err?.response?.status === 429 ? 'verify.too_many' : 'cabinet.receipt_error'));
+    } finally {
+      setOpening(null);
+    }
+  };
 
   const heads = ['col_date', 'col_invoice', 'col_exam', 'col_amount', 'col_status', 'col_action'];
   const cell = { p: '14px 16px', fontSize: '14px', borderTop: `1px solid ${modernColors.gray[200]}`, whiteSpace: 'nowrap' };
@@ -45,10 +66,10 @@ const PaymentsPage: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => {
+              {rows.map((row, index) => {
                 const status = STATUS[row.status];
                 return (
-                  <tr key={row.invoice}>
+                  <tr key={`${row.invoice}-${index}`}>
                     <Box component="td" sx={cell}>{formatDate(row.created_at)}</Box>
                     <Box component="td" sx={{ ...cell, fontVariantNumeric: 'tabular-nums' }}>{row.invoice}</Box>
                     <Box component="td" sx={{ ...cell, fontWeight: 600 }}>{row.exam}</Box>
@@ -61,6 +82,17 @@ const PaymentsPage: React.FC = () => {
                     <Box component="td" sx={cell}>
                       {row.status === 'pending' && (
                         <Link component={RouterLink} to={`/tolov/${row.invoice}`} sx={{ fontWeight: 600 }}>{t('cabinet.pay')}</Link>
+                      )}
+                      {row.has_receipt && (
+                        <Link
+                          component="button"
+                          type="button"
+                          onClick={() => openReceipt(row.invoice)}
+                          disabled={opening === row.invoice}
+                          sx={{ fontWeight: 600, fontSize: '14px', verticalAlign: 'baseline', '&:disabled': { opacity: 0.6, cursor: 'wait' } }}
+                        >
+                          {t('cabinet.receipt')}
+                        </Link>
                       )}
                     </Box>
                   </tr>

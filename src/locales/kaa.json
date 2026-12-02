@@ -356,6 +356,8 @@
     "payment_pending": "Kútilmekte",
     "payment_cancelled": "Biykar etilgen",
     "no_payments": "Tólemler ele joq",
+    "receipt": "Maǵlıwmatnama",
+    "receipt_error": "Maǵlıwmatnamanı ashıp bolmadı. Qayta urınıp kóriń.",
     "profile_confirmed": "Profil tastıyıqlanǵan",
     "login_method": "Kiriw usılı",
     "password_set": "Parol ornatılǵan",
@@ -407,5 +409,26 @@
     "Syrdarya": "Sırdárya",
     "Tashkent": "Tashkent qalası",
     "Tashkent viloyati": "Tashkent wálayatı"
+  },
+  "verify": {
+    "title": "Maǵlıwmatnamanı tekseriw",
+    "subtitle": "QR kodtı skanerleń yamasa maǵlıwmatnamadaǵı 6 belgili kodtı kirgiziń.",
+    "code_label": "Maǵlıwmatnama kodı",
+    "check": "Tekseriw",
+    "valid": "Haqıyqıy",
+    "valid_sub": "Tólem tastıyıqlanǵan",
+    "invalid": "Haqıyqıy emes",
+    "invalid_sub": "Bul tólem biykar etilgen, maǵlıwmatnama kúshin joytqan.",
+    "not_found": "Bunday kod tabılmadı. Kodtı tekserip, qayta kirgiziń.",
+    "too_many": "Júdá kóp urınıw. Biraz waqıttan soń qayta urınıp kóriń.",
+    "full_name": "F.A.Á.",
+    "invoice": "Invoice",
+    "exam": "Imtixan",
+    "exam_date": "Imtixan kúni",
+    "region": "Aymaq",
+    "amount": "Summa",
+    "paid_at": "Tólengen sáne",
+    "recipient": "Qabıl etiwshi",
+    "number": "Maǵlıwmatnama"
   }
 }
