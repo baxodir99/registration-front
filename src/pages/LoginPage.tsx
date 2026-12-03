@@ -236,12 +236,13 @@ const LoginPage: React.FC = () => {
           color: '#FFFFFF',
         }}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+        {/* Logotip va nom — asosiy sahifaga (boshqa sahifalardagi sarlavha kabi) */}
+        <Link component={RouterLink} to="/" underline="none" sx={{ display: 'flex', alignItems: 'center', gap: 1.5, alignSelf: 'flex-start', color: 'inherit' }}>
           <Box sx={{ p: 0.75, borderRadius: '10px', backgroundColor: '#FFFFFF', display: 'flex' }}>
             <img src="/ilmiy-logo.png" alt="" style={{ width: 42, height: 30, objectFit: 'contain' }} />
           </Box>
           <OrgName lineSx={{ fontSize: '15px', fontWeight: 700, lineHeight: 1.3 }} />
-        </Box>
+        </Link>
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
           <Typography component="h2" sx={{ m: 0, fontSize: '36px', lineHeight: 1.2, fontWeight: 700 }}>{t('auth.promo_title')}</Typography>
           <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 2 }}>

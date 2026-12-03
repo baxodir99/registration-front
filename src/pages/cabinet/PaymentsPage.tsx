@@ -72,7 +72,12 @@ const PaymentsPage: React.FC = () => {
                   <tr key={`${row.invoice}-${index}`}>
                     <Box component="td" sx={cell}>{formatDate(row.created_at)}</Box>
                     <Box component="td" sx={{ ...cell, fontVariantNumeric: 'tabular-nums' }}>{row.invoice}</Box>
-                    <Box component="td" sx={{ ...cell, fontWeight: 600 }}>{row.exam}</Box>
+                    <Box component="td" sx={{ ...cell, fontWeight: 600 }}>
+                      {/* Uzun kurs nomi jadvalni kengaytirmasin: "…" bilan qisqaradi, to'liqi sichqoncha ustida */}
+                      <Box component="span" title={row.exam} sx={{ display: 'block', maxWidth: { xs: 180, sm: 220, lg: 240 }, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {row.exam}
+                      </Box>
+                    </Box>
                     <Box component="td" sx={{ ...cell, fontVariantNumeric: 'tabular-nums' }}>{formatMoney(row.amount)} {t('payment.currency')}</Box>
                     <Box component="td" sx={cell}>
                       <Box component="span" sx={{ px: 1.25, py: 0.5, borderRadius: '10px', fontSize: '13px', fontWeight: 600, backgroundColor: status.bg, color: status.text }}>
