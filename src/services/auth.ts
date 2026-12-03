@@ -49,7 +49,7 @@ export interface CabinetPayment {
   amount: string;
   status: 'paid' | 'pending' | 'cancelled';
   pay_method: 'atmos' | 'billing' | 'free';
-  /** To'langan TKT — "Ma'lumotnoma" (PDF) tugmasi */
+  /** To'langan TKT, ITEP, AT Tanal — "Ma'lumotnoma" (PDF) tugmasi */
   has_receipt?: boolean;
 }
 

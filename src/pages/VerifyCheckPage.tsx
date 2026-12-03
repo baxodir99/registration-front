@@ -5,7 +5,7 @@ import { CheckCircle as ValidIcon, Cancel as InvalidIcon } from '@mui/icons-mate
 import { useTranslation } from 'react-i18next';
 import { FieldLabel, InfoItem, inputSx, Notice, PageTitle, PrimaryButton, SupportLine } from '../components/ui';
 import LanguageSelector from '../components/LanguageSelector';
-import OrgName from '../components/layout/OrgName';
+import { SiteHeader } from '../components/layout';
 import { apiService } from '../services/api';
 import { ReceiptCheck } from '../types';
 import { formatMoney } from '../utils/price';
@@ -70,27 +70,11 @@ const VerifyCheckPage: React.FC = () => {
 
   return (
     <Box sx={{ minHeight: '100vh', backgroundColor: modernColors.surface.body, display: 'flex', flexDirection: 'column' }}>
-      <Box
-        component="header"
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 2,
-          px: { xs: 2, sm: 3 },
-          py: 1.5,
-          backgroundColor: '#FFFFFF',
-          borderBottom: `1px solid ${modernColors.gray[200]}`,
-        }}
-      >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, minWidth: 0 }}>
-          <img src="/ilmiy-logo.png" alt="" style={{ width: 42, height: 30, objectFit: 'contain', flexShrink: 0 }} />
-          <OrgName compact lineSx={{ fontSize: { xs: '13px', sm: '14px' }, fontWeight: 700, lineHeight: 1.3, color: modernColors.gray[900] }} />
-        </Box>
+      <SiteHeader>
         <LanguageSelector />
-      </Box>
+      </SiteHeader>
 
-      <Box component="main" sx={{ flex: 1, width: '100%', maxWidth: 560, mx: 'auto', boxSizing: 'border-box', px: 2, py: { xs: 3, sm: 5 }, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+      <Box component="main" sx={{ flex: 1, width: '100%', maxWidth: 560, mx: 'auto', boxSizing: 'border-box', px: 2, py: { xs: 3, sm: 5 }, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 2.5, textAlign: 'center' }}>
         <Box
           component="form"
           onSubmit={submit}
@@ -110,7 +94,7 @@ const VerifyCheckPage: React.FC = () => {
               placeholder="SF4-6A8"
               autoComplete="off"
               inputProps={{ autoCapitalize: 'characters', spellCheck: false, maxLength: 7 }}
-              sx={{ ...(inputSx as object), '& input': { fontSize: '20px', fontWeight: 700, letterSpacing: '0.12em', fontVariantNumeric: 'tabular-nums' } }}
+              sx={{ ...(inputSx as object), '& input': { textAlign: 'center', fontSize: '20px', fontWeight: 700, letterSpacing: '0.12em', fontVariantNumeric: 'tabular-nums' } }}
             />
           </Box>
           <PrimaryButton type="submit" fullWidth loading={loading} disabled={!ready}>
@@ -129,12 +113,12 @@ const VerifyCheckPage: React.FC = () => {
           >
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, p: { xs: 2, sm: 2.5 }, backgroundColor: badge.bg, color: badge.text }}>
               <BadgeIcon sx={{ fontSize: 32, flexShrink: 0 }} />
-              <Box sx={{ minWidth: 0 }}>
+              <Box sx={{ minWidth: 0, textAlign: 'left' }}>
                 <Typography sx={{ m: 0, fontSize: '20px', fontWeight: 700 }}>{t(data.valid ? 'verify.valid' : 'verify.invalid')}</Typography>
                 <Typography sx={{ m: 0, fontSize: '14px' }}>{t(data.valid ? 'verify.valid_sub' : 'verify.invalid_sub')}</Typography>
               </Box>
             </Box>
-            <Box sx={{ p: { xs: 2, sm: 2.5 }, display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
+            <Box sx={{ p: { xs: 2, sm: 2.5 }, textAlign: 'left', display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
               <InfoItem label={t('verify.full_name')} value={data.full_name || '—'} strong sx={{ gridColumn: '1 / -1' }} />
               <InfoItem label={t('verify.exam')} value={data.exam || '—'} strong />
               <InfoItem label={t('verify.exam_date')} value={isoDate(data.exam_date)} />
