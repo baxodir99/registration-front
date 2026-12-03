@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link as RouterLink, NavLink, Outlet, useNavigate, useOutletContext } from 'react-router-dom';
-import { Box, Button, Link, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import {
   Add as AddIcon,
   CreditCard as PaymentsIcon,
@@ -13,6 +13,7 @@ import {
 } from '@mui/icons-material';
 import { useTranslation } from 'react-i18next';
 import LanguageSelector from '../../components/LanguageSelector';
+import { SiteHeader } from '../../components/layout';
 import { useAuth } from '../../context/AuthContext';
 import { authApi, Registration } from '../../services/auth';
 import { modernColors, statusColors } from '../../theme/modernTheme';
@@ -90,31 +91,22 @@ const CabinetLayout: React.FC = () => {
 
   return (
     <Box sx={{ minHeight: '100vh', backgroundColor: modernColors.surface.body, pb: { xs: 10, md: 0 } }}>
-      <Box component="header" sx={{ backgroundColor: modernColors.surface.primary, borderBottom: `1px solid ${modernColors.gray[200]}` }}>
-        <Box sx={{ maxWidth: 1280, mx: 'auto', boxSizing: 'border-box', px: { xs: 2, sm: 3 }, py: 1.5, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1.5 }}>
-          <Link component={RouterLink} to="/" underline="none" sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0, color: 'inherit' }}>
-            <Box component="img" src="/ilmiy-logo.png" alt="" sx={{ width: 50, height: 36, objectFit: 'contain', flexShrink: 0 }} />
-            <Box sx={{ minWidth: 0, display: { xs: 'none', sm: 'block' } }}>
-              <Typography sx={{ fontSize: '15px', fontWeight: 700, lineHeight: 1.25 }}>{t('header.org_name')}</Typography>
-              <Typography sx={{ fontSize: '12px', color: modernColors.gray[600] }}>{t('cabinet.title')}</Typography>
+      <SiteHeader maxWidth={1280}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, minWidth: 0 }}>
+          <LanguageSelector />
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, p: '4px 6px 4px 4px', borderRadius: '12px', border: `1px solid ${modernColors.gray[200]}`, minWidth: 0 }}>
+            <Box component="span" aria-hidden sx={{ width: 36, height: 36, flexShrink: 0, borderRadius: '18px', backgroundColor: hasProfile ? modernColors.primary[600] : modernColors.gray[400], color: '#FFFFFF', fontSize: '14px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              {hasProfile ? initials(displayName) : <ProfileIcon sx={{ fontSize: 20 }} />}
             </Box>
-          </Link>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, minWidth: 0 }}>
-            <LanguageSelector />
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, p: '4px 6px 4px 4px', borderRadius: '12px', border: `1px solid ${modernColors.gray[200]}`, minWidth: 0 }}>
-              <Box component="span" aria-hidden sx={{ width: 36, height: 36, flexShrink: 0, borderRadius: '18px', backgroundColor: hasProfile ? modernColors.primary[600] : modernColors.gray[400], color: '#FFFFFF', fontSize: '14px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                {hasProfile ? initials(displayName) : <ProfileIcon sx={{ fontSize: 20 }} />}
-              </Box>
-              <Typography component="span" noWrap sx={{ display: { xs: 'none', md: 'block' }, maxWidth: 220, fontSize: '14px', fontWeight: 600 }}>
-                {displayName}
-              </Typography>
-              <Button onClick={handleLogout} sx={{ minHeight: 36, py: 0, px: 1.25, minWidth: 0, borderRadius: '8px', color: modernColors.gray[600], fontSize: '13px', fontWeight: 600 }}>
-                {t('cabinet.logout')}
-              </Button>
-            </Box>
+            <Typography component="span" noWrap sx={{ display: { xs: 'none', md: 'block' }, maxWidth: 220, fontSize: '14px', fontWeight: 600 }}>
+              {displayName}
+            </Typography>
+            <Button onClick={handleLogout} sx={{ minHeight: 36, py: 0, px: 1.25, minWidth: 0, borderRadius: '8px', color: modernColors.gray[600], fontSize: '13px', fontWeight: 600 }}>
+              {t('cabinet.logout')}
+            </Button>
           </Box>
         </Box>
-      </Box>
+      </SiteHeader>
 
       <Box sx={{ maxWidth: 1280, mx: 'auto', boxSizing: 'border-box', px: { xs: 2, sm: 3 }, pt: { xs: 2, sm: 3.5 }, pb: { xs: 3, sm: 8 }, display: 'flex', flexWrap: 'wrap', gap: 3, alignItems: 'flex-start' }}>
         <Box
