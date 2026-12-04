@@ -25,3 +25,24 @@ test('yangi kod terilganda eski natija ekrandan olinadi', async () => {
 
   expect(screen.queryByText('Test Nomzod')).not.toBeInTheDocument();
 });
+
+const renderWith = async (data: object) => {
+  (apiService.verifyReceipt as jest.Mock).mockResolvedValue(data);
+  render(
+    <MemoryRouter initialEntries={['/verify-check?code=AAAAAA']}>
+      <VerifyCheckPage />
+    </MemoryRouter>,
+  );
+  await screen.findByText('Test Nomzod');
+};
+
+test("tug'ilgan sana bo'lsa ko'rsatiladi", async () => {
+  await renderWith({ ...found, birth_date: '2000-01-02' });
+  expect(screen.getByText('02.01.2000')).toBeInTheDocument();
+});
+
+test("eski ma'lumotnomada tug'ilgan sana qatori yo'q", async () => {
+  await renderWith({ ...found, birth_date: null });
+  expect(screen.queryByText('verify.birth_date')).not.toBeInTheDocument();
+  expect(screen.queryByText(/Tugʻilgan sana/)).not.toBeInTheDocument();
+});

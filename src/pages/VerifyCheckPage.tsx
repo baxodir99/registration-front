@@ -120,6 +120,8 @@ const VerifyCheckPage: React.FC = () => {
             </Box>
             <Box sx={{ p: { xs: 2, sm: 2.5 }, textAlign: 'left', display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
               <InfoItem label={t('verify.full_name')} value={data.full_name || '—'} strong sx={{ gridColumn: '1 / -1' }} />
+              {/* Bir xil ismlilarni ajratish uchun; eski ma'lumotnomalarda yo'q */}
+              {data.birth_date && <InfoItem label={t('verify.birth_date')} value={isoDate(data.birth_date)} strong sx={{ gridColumn: '1 / -1' }} />}
               <InfoItem label={t('verify.exam')} value={data.exam || '—'} strong />
               <InfoItem label={t('verify.exam_date')} value={isoDate(data.exam_date)} />
               <InfoItem label={t('verify.region')} value={data.region || '—'} />

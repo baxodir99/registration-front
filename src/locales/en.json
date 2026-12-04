@@ -422,6 +422,7 @@
     "not_found": "Code not found. Check the code and try again.",
     "too_many": "Too many attempts. Please try again in a moment.",
     "full_name": "Full name",
+    "birth_date": "Date of birth",
     "invoice": "Invoice",
     "exam": "Exam",
     "exam_date": "Exam date",

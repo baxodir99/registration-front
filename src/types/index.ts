@@ -198,6 +198,8 @@ export interface ReceiptCheck {
   number: number;
   code: string;
   full_name: string;
+  /** Faqat 2026-12-04 dan keyingi ma'lumotnomalarda; eskilarida null */
+  birth_date: string | null;
   invoice: number;
   exam: string;
   exam_date: string | null;
